@@ -1,0 +1,44 @@
+[
+  {
+    "id": "case-1-secrets-and-sqli",
+    "repo": "acme/auth",
+    "diff": "diff --git a/auth.py b/auth.py\n--- a/auth.py\n+++ b/auth.py\n@@ -1,2 +1,5 @@\n+API_TOKEN = \"sk-live-12345\"\n+def get_user(name):\n+    return f\"SELECT * FROM users WHERE name = '{name}'\"\n",
+    "expected": [
+      {"agent": "security", "keyword": "hardcoded credential"},
+      {"agent": "security", "keyword": "sql injection"}
+    ]
+  },
+  {
+    "id": "case-2-command-exec-and-except",
+    "repo": "acme/runner",
+    "diff": "diff --git a/runner.py b/runner.py\n--- a/runner.py\n+++ b/runner.py\n@@ -1,2 +1,7 @@\n+import subprocess\n+def run_cmd(cmd):\n+    try:\n+        subprocess.run(cmd, shell=True)\n+    except:\n+        pass\n",
+    "expected": [
+      {"agent": "security", "keyword": "unsafe command"},
+      {"agent": "bugs", "keyword": "bare `except:`"}
+    ]
+  },
+  {
+    "id": "case-3-mutable-default-and-todo",
+    "repo": "acme/cart",
+    "diff": "diff --git a/cart.py b/cart.py\n--- a/cart.py\n+++ b/cart.py\n@@ -1,2 +1,4 @@\n+def add_item(item, items=[]):\n+    # TODO: persist to redis\n+    items.append(item)\n+    return items\n",
+    "expected": [
+      {"agent": "bugs", "keyword": "mutable default"},
+      {"agent": "maintainability", "keyword": "todo/fixme"}
+    ]
+  },
+  {
+    "id": "case-4-clean-pr",
+    "repo": "acme/math",
+    "diff": "diff --git a/math_utils.py b/math_utils.py\n--- a/math_utils.py\n+++ b/math_utils.py\n@@ -1,2 +1,4 @@\n+def add(a: int, b: int) -> int:\n+    return a + b\n",
+    "expected": []
+  },
+  {
+    "id": "case-5-eval-and-mutable-default",
+    "repo": "acme/calc",
+    "diff": "diff --git a/calc.py b/calc.py\n--- a/calc.py\n+++ b/calc.py\n@@ -1,2 +1,4 @@\n+def evaluate(expr, history={}):\n+    history[expr] = eval(expr)\n+    return history[expr]\n",
+    "expected": [
+      {"agent": "security", "keyword": "unsafe command"},
+      {"agent": "bugs", "keyword": "mutable default"}
+    ]
+  }
+]
