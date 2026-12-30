@@ -7,8 +7,8 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from pr_guardian import api
-from pr_guardian.github_client import verify_webhook_signature
+from sentinel import api
+from sentinel.github_client import verify_webhook_signature
 
 SAMPLE_DIFF = Path(__file__).resolve().parents[1] / "examples" / "sample.diff"
 client = TestClient(api.app)

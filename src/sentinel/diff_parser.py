@@ -1,6 +1,6 @@
 """Unified diff parser with size-guard truncation."""
 
-from pr_guardian.schemas import FileDiff
+from sentinel.schemas import FileDiff
 
 
 def parse_unified_diff(raw_diff: str, max_chars: int = 24000) -> list[FileDiff]:

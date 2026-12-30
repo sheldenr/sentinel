@@ -5,14 +5,14 @@ import sys
 import uuid
 from pathlib import Path
 
-from pr_guardian.evals import run_benchmark
-from pr_guardian.graph import build_review_graph
-from pr_guardian.schemas import ReviewDecision
+from sentinel.evals import run_benchmark
+from sentinel.graph import build_review_graph
+from sentinel.schemas import ReviewDecision
 
 
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint."""
-    parser = argparse.ArgumentParser(prog="pr-guardian", description="Stateful multi-agent PR reviewer")
+    parser = argparse.ArgumentParser(prog="sentinel", description="Stateful multi-agent PR reviewer")
     sub = parser.add_subparsers(dest="command", required=True)
 
     rev = sub.add_parser("review", help="Review a unified diff file")

@@ -6,12 +6,12 @@ import uuid
 from fastapi import FastAPI, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from pr_guardian.config import get_settings
-from pr_guardian.github_client import fetch_pr_diff, verify_webhook_signature
-from pr_guardian.graph import build_review_graph
-from pr_guardian.schemas import ReviewDecision, ReviewFinding
+from sentinel.config import get_settings
+from sentinel.github_client import fetch_pr_diff, verify_webhook_signature
+from sentinel.graph import build_review_graph
+from sentinel.schemas import ReviewDecision, ReviewFinding
 
-app = FastAPI(title="PR-Guardian", version="0.1.0")
+app = FastAPI(title="Sentinel", version="0.1.0")
 settings = get_settings()
 graph = build_review_graph(settings=settings)
 

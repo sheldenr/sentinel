@@ -2,11 +2,11 @@
 
 from pathlib import Path
 
-from pr_guardian.config import Settings
-from pr_guardian.diff_parser import parse_unified_diff
-from pr_guardian.evals import run_benchmark
-from pr_guardian.graph import build_review_graph
-from pr_guardian.schemas import ReviewDecision
+from sentinel.config import Settings
+from sentinel.diff_parser import parse_unified_diff
+from sentinel.evals import run_benchmark
+from sentinel.graph import build_review_graph
+from sentinel.schemas import ReviewDecision
 
 SAMPLE_DIFF = Path(__file__).resolve().parents[1] / "examples" / "sample.diff"
 BENCHMARK_PATH = Path(__file__).resolve().parents[1] / "examples" / "eval_benchmark.json"

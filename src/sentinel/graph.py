@@ -7,11 +7,11 @@ from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 
-from pr_guardian.config import Settings, get_settings
-from pr_guardian.diff_parser import parse_unified_diff
-from pr_guardian.github_client import post_pr_comment
-from pr_guardian.llm import build_llm_client
-from pr_guardian.schemas import SEVERITY_RANK, ReviewDecision, ReviewFinding, ReviewState
+from sentinel.config import Settings, get_settings
+from sentinel.diff_parser import parse_unified_diff
+from sentinel.github_client import post_pr_comment
+from sentinel.llm import build_llm_client
+from sentinel.schemas import SEVERITY_RANK, ReviewDecision, ReviewFinding, ReviewState
 
 
 def _deduplicate_and_sort(findings: list[ReviewFinding]) -> list[ReviewFinding]:
@@ -27,8 +27,8 @@ def _deduplicate_and_sort(findings: list[ReviewFinding]) -> list[ReviewFinding]:
 
 def _format_summary(findings: list[ReviewFinding]) -> str:
     if not findings:
-        return "## PR-Guardian Review\n\nNo issues found across security, bug, or maintainability checks."
-    lines = ["## PR-Guardian Review Summary", "", f"Found **{len(findings)}** item(s):", ""]
+        return "## Sentinel Review\n\nNo issues found across security, bug, or maintainability checks."
+    lines = ["## Sentinel Review Summary", "", f"Found **{len(findings)}** item(s):", ""]
     for idx, f in enumerate(findings, start=1):
         lines.append(
             f"{idx}. **[{f.severity.value.upper()}] ({f.agent})** `{f.file_path}` — {f.title}\n"

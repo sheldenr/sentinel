@@ -1,15 +1,15 @@
-"""Evaluation harness comparing single-agent baseline vs. multi-agent PR-Guardian."""
+"""Evaluation harness comparing single-agent baseline vs. multi-agent Sentinel."""
 
 import json
 import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from pr_guardian.config import Settings, get_settings
-from pr_guardian.diff_parser import parse_unified_diff
-from pr_guardian.graph import build_review_graph
-from pr_guardian.llm import build_llm_client
-from pr_guardian.schemas import ReviewDecision, ReviewFinding
+from sentinel.config import Settings, get_settings
+from sentinel.diff_parser import parse_unified_diff
+from sentinel.graph import build_review_graph
+from sentinel.llm import build_llm_client
+from sentinel.schemas import ReviewDecision, ReviewFinding
 
 
 @dataclass(frozen=True)
@@ -93,7 +93,7 @@ def run_benchmark(benchmark_path: Path, settings: Settings | None = None) -> lis
         s_fp += fp
         s_fn += fn
 
-    # 2. Full Multi-Agent PR-Guardian (in-memory SQLite checkpointer)
+    # 2. Full Multi-Agent Sentinel (in-memory SQLite checkpointer)
     eval_cfg = cfg.model_copy(update={"checkpoint_db_path": ":memory:"})
     graph = build_review_graph(settings=eval_cfg)
     m_tp = m_fp = m_fn = 0
@@ -127,5 +127,5 @@ def run_benchmark(benchmark_path: Path, settings: Settings | None = None) -> lis
 
     return [
         _aggregate("single-agent-baseline", len(cases), s_tp, s_fp, s_fn, s_ms),
-        _aggregate("multi-agent-pr-guardian", len(cases), m_tp, m_fp, m_fn, m_ms),
+        _aggregate("multi-agent-sentinel", len(cases), m_tp, m_fp, m_fn, m_ms),
     ]

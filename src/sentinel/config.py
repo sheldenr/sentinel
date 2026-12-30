@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Runtime settings for PR-Guardian."""
+    """Runtime settings for Sentinel."""
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     github_webhook_secret: str = ""
     github_api_base_url: str = "https://api.github.com"
 
-    checkpoint_db_path: str = "pr_guardian.db"
+    checkpoint_db_path: str = "sentinel.db"
     max_diff_chars: int = 24000
     log_level: str = "INFO"
 

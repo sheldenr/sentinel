@@ -6,8 +6,8 @@ from typing import Protocol
 
 import httpx
 
-from pr_guardian.config import Settings
-from pr_guardian.schemas import FileDiff, ReviewFinding, Severity
+from sentinel.config import Settings
+from sentinel.schemas import FileDiff, ReviewFinding, Severity
 
 
 class ReviewLLM(Protocol):
